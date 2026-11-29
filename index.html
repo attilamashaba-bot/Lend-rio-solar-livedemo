@@ -1,0 +1,600 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Lendário Solar | Solar & Backup Power Instant Quote</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              850: '#141d2f',
+              925: '#0a101e',
+              950: '#050811',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 min-h-screen flex flex-col">
+
+  <!-- Non-blocking Toast Banner -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4 w-[92%] max-w-md">
+    <div class="bg-slate-900/95 border border-emerald-500/70 text-slate-100 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+      <div class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-solar-panel text-sm"></i>
+      </div>
+      <span id="toast-message" class="text-xs sm:text-sm font-semibold leading-snug">Updated</span>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-xl border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-5 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-950/70 border border-amber-300/30 shrink-0">
+          <i class="fa-solid fa-solar-panel text-slate-950 text-base"></i>
+        </div>
+        <div class="truncate">
+          <span class="font-extrabold text-base tracking-tight text-white block leading-none truncate">Lendário Solar</span>
+          <span id="header-suburb-subtitle" class="text-[11px] text-slate-400 block mt-1 truncate">Dobsonville, Soweto • Solar & Backup Power</span>
+        </div>
+      </div>
+
+      <span class="shrink-0 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-300">
+        Solar & Power
+      </span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3.5 sm:px-5 py-5 sm:py-7 space-y-5">
+
+    <!-- Clean Business Preview Customizer -->
+    <section aria-label="Business Preview Setup" class="bg-slate-900/95 border border-slate-800 rounded-3xl p-4 sm:p-5 space-y-3 shadow-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center text-xs font-black shrink-0">
+            <i class="fa-solid fa-sliders"></i>
+          </span>
+          <div>
+            <h2 class="text-xs sm:text-sm font-extrabold text-white">Business Preview Details</h2>
+            <p class="text-[11px] text-slate-400">Personalize the solar installer name, Johannesburg/Soweto area, and WhatsApp line</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="resetSolarPreview()"
+          class="self-start sm:self-auto text-[11px] font-bold px-3 py-1.5 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-slate-300 transition"
+        >
+          Reset Default
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label for="solar-biz-name" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+            Business Name
+          </label>
+          <input
+            id="solar-biz-name"
+            type="text"
+            value="Wattz Solutions"
+            oninput="syncSolarPreview()"
+            placeholder="e.g. Wattz Solutions"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-bold focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+
+        <div>
+          <label for="solar-biz-area" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+            Suburb / Area (JHB / Soweto)
+          </label>
+          <input
+            id="solar-biz-area"
+            type="text"
+            value="Dobsonville, Soweto"
+            oninput="syncSolarPreview()"
+            placeholder="e.g. Dobsonville, Soweto"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-semibold focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+
+        <div>
+          <label for="solar-biz-wa" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
+            South African WhatsApp (27...)
+          </label>
+          <input
+            id="solar-biz-wa"
+            type="tel"
+            value="27768804916"
+            oninput="syncSolarPreview()"
+            placeholder="27768804916"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-emerald-300 font-mono font-bold focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Solar Showcase & Instant Quote Builder -->
+    <section aria-label="Solar Showcase and Instant Quote" class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+
+      <!-- Large Featured Photo Hero Banner -->
+      <div class="relative min-h-[260px] sm:min-h-[340px] flex flex-col justify-end p-5 sm:p-7 overflow-hidden border-b border-slate-800">
+        <img
+          id="solar-hero-img"
+          src="https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1400&auto=format&fit=crop"
+          alt="Sleek rooftop solar panels installation"
+          onerror="this.src='https://placehold.co/1400x700/0f172a/10b981?text=Solar+%26+Backup+Power'"
+          class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-300"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/20"></div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 backdrop-blur-md border border-emerald-400/40 text-emerald-300 text-[11px] font-bold mb-2.5">
+              <i class="fa-solid fa-location-dot text-[10px] text-amber-300"></i>
+              <span id="hero-area-label">Dobsonville, Soweto</span>
+              <span>•</span>
+              <span>Clean Solar & Lithium Backup</span>
+            </div>
+            <h1 id="display-solar-biz-name" class="text-2xl sm:text-4xl font-black text-white tracking-tight drop-shadow">
+              Wattz Solutions
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1.5 leading-relaxed">
+              See how clean rooftop solar panels, compact battery storage, and neat inverter wiring look in real homes—then get an instant ZAR quote on WhatsApp.
+            </p>
+          </div>
+
+          <div class="shrink-0 bg-slate-950/85 backdrop-blur-md border border-amber-400/40 rounded-2xl px-3.5 py-2.5 text-left sm:text-center">
+            <div class="text-amber-300 font-black text-xs sm:text-sm flex sm:justify-center items-center gap-1">
+              <i class="fa-solid fa-bolt text-xs"></i>
+              <span>Featured View</span>
+            </div>
+            <span id="solar-photo-caption" class="text-[11px] text-slate-200 block mt-0.5 font-medium">
+              Sleek Rooftop Solar Panels
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Thumbnail Gallery Strip -->
+      <div class="p-4 sm:p-6 bg-slate-925/85 border-b border-slate-800 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-200 flex items-center gap-1.5">
+            <i class="fa-solid fa-images text-amber-400"></i>
+            <span>Tap Any Photo to Inspect Installation Quality</span>
+          </span>
+          <span class="text-[11px] text-emerald-400 font-semibold hidden sm:inline">3 Views Included</span>
+        </div>
+
+        <div id="solar-thumbnails-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Quote Options + Quantity + Add-On + WhatsApp Output -->
+      <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left 7 Columns: Solar Packages, Quantity, Add-On & Client Details -->
+        <div class="lg:col-span-7 space-y-5">
+
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                1. Choose Solar or Backup Package
+              </span>
+              <span class="text-[11px] font-bold text-amber-300">ZAR Pricing</span>
+            </div>
+
+            <div id="solar-packages-list" class="space-y-3">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Quantity / Units Selector + Optional Surge / Installation Check Add-On -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-extrabold text-white block">Units / Systems</span>
+                <span class="text-[11px] text-slate-400">Select quantity</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="changeSolarQty(-1)"
+                  aria-label="Decrease units"
+                  class="w-9 h-9 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-white font-black text-base flex items-center justify-center active:scale-95 transition"
+                >−</button>
+                <span id="solar-qty-display" class="w-7 text-center text-sm font-black text-white">1</span>
+                <button
+                  type="button"
+                  onclick="changeSolarQty(1)"
+                  aria-label="Increase units"
+                  class="w-9 h-9 rounded-xl bg-slate-850 hover:bg-slate-800 border border-slate-700 text-white font-black text-base flex items-center justify-center active:scale-95 transition"
+                >+</button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="surge-addon-btn"
+              onclick="toggleSurgeAddon()"
+              class="bg-slate-950/80 border border-slate-800 hover:border-amber-400/50 rounded-2xl p-3.5 text-left flex items-center justify-between gap-2 transition"
+            >
+              <div class="min-w-0">
+                <span class="text-xs font-extrabold text-white block truncate">Surge Protection & COC Check</span>
+                <span class="text-[11px] font-bold text-amber-300">+R2,450</span>
+              </div>
+              <span id="surge-check-icon" class="w-5 h-5 rounded-md border border-slate-600 flex items-center justify-center shrink-0"></span>
+            </button>
+          </div>
+
+          <!-- Homeowner Name & Suburb -->
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5">
+            <label for="solar-client-info" class="block text-[11px] font-bold text-slate-400 mb-1.5">
+              Your Name & Property Suburb
+            </label>
+            <input
+              id="solar-client-info"
+              type="text"
+              value="Thabo Mokoena • Dobsonville"
+              oninput="calculateSolarQuote()"
+              placeholder="Enter your name and suburb"
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-medium focus:outline-none focus:border-emerald-500"
+            />
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Live ZAR Total + Pre-Filled WhatsApp CTA -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-gradient-to-br from-slate-950 via-slate-950 to-emerald-950/45 border-2 border-emerald-500/60 rounded-3xl p-5 space-y-4 shadow-xl">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                  Estimated Quote (ZAR)
+                </span>
+                <div id="solar-quote-total" class="text-3xl sm:text-4xl font-black text-white tracking-tight mt-0.5">
+                  R45,000
+                </div>
+              </div>
+              <span id="solar-unit-pill" class="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-extrabold">
+                1 Unit
+              </span>
+            </div>
+
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Tap below to open WhatsApp with your chosen solar package, add-on selection, and estimated ZAR total ready to send.
+            </p>
+
+            <a
+              id="solar-wa-btn"
+              href="https://wa.me/27768804916"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-4 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-emerald-950/70 transition flex items-center justify-center gap-2.5"
+            >
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span>Request Solar Quote on WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Pre-Filled WhatsApp Message Box -->
+          <div class="bg-slate-950 border border-slate-800 rounded-3xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">
+                <i class="fa-brands fa-whatsapp mr-1"></i>Pre-Filled WhatsApp Summary
+              </span>
+              <button
+                type="button"
+                onclick="copySolarMessage()"
+                class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-850 hover:bg-slate-800 text-slate-200 border border-slate-700 transition"
+              >
+                Copy Text
+              </button>
+            </div>
+            <pre id="solar-wa-preview" class="bg-[#0b141a] border border-emerald-900/50 rounded-2xl p-3.5 font-mono text-[11px] text-emerald-100/95 whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Client Footer -->
+  <footer class="border-t border-slate-900 py-4 px-4 text-center text-[11px] text-slate-500">
+    <p><span id="footer-solar-biz" class="text-slate-300 font-bold">Wattz Solutions</span> • <span class="text-amber-300/90 font-semibold">Lendário Solar</span> Visual Quote Demo</p>
+  </footer>
+
+  <script>
+    // Solar showcase photos and ZAR packages
+    const SOLAR_DEFAULTS = {
+      bizName: 'Wattz Solutions',
+      area: 'Dobsonville, Soweto',
+      wa: '27768804916',
+      clientInfo: 'Thabo Mokoena • Dobsonville',
+      addonTitle: 'Surge Protection & COC Check',
+      addonPrice: 2450
+    };
+
+    const SOLAR_PHOTOS = [
+      {
+        title: 'Sleek Rooftop Solar Panels',
+        detail: 'Clean roof array alignment & high-output panels',
+        url: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1400&auto=format&fit=crop',
+        thumb: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=500&auto=format&fit=crop'
+      },
+      {
+        title: 'Home Battery Storage Unit',
+        detail: 'Compact indoor backup power for outages',
+        url: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?q=80&w=1400&auto=format&fit=crop',
+        thumb: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?q=80&w=500&auto=format&fit=crop'
+      },
+      {
+        title: 'Neat Inverter & Cable Wiring',
+        detail: 'Organized conduit, isolators & tidy DB setup',
+        url: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=1400&auto=format&fit=crop',
+        thumb: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=500&auto=format&fit=crop'
+      }
+    ];
+
+    const SOLAR_PACKAGES = [
+      {
+        id: 'essential-backup',
+        name: 'Essential Backup',
+        desc: 'Keeps lights, Wi-Fi, TV & essential home appliances running during power cuts',
+        price: 45000,
+        img: 'https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?q=80&w=240&auto=format&fit=crop'
+      },
+      {
+        id: 'full-solar-battery',
+        name: 'Full Solar & Battery System',
+        desc: 'Solar panels + high-capacity battery storage for day & night backup power',
+        price: 95000,
+        img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=240&auto=format&fit=crop'
+      },
+      {
+        id: 'health-check',
+        name: 'Battery/Inverter Health Check',
+        desc: 'On-site inspection, battery test, firmware/settings check & cable audit',
+        price: 1850,
+        img: 'https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=240&auto=format&fit=crop'
+      }
+    ];
+
+    let activePhotoIdx = 0;
+    let selectedPackageId = SOLAR_PACKAGES[0].id;
+    let solarQty = 1;
+    let surgeAddonActive = false;
+    let toastTimeout = null;
+
+    function formatZAR(val) {
+      return 'R' + Math.round(val).toLocaleString('en-ZA');
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-4');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', 'translate-y-4');
+      }, 2200);
+    }
+
+    function syncSolarPreview() {
+      const bizName = document.getElementById('solar-biz-name').value.trim() || SOLAR_DEFAULTS.bizName;
+      const area = document.getElementById('solar-biz-area').value.trim() || SOLAR_DEFAULTS.area;
+
+      document.getElementById('display-solar-biz-name').textContent = bizName;
+      document.getElementById('footer-solar-biz').textContent = bizName;
+      document.getElementById('hero-area-label').textContent = area;
+      document.getElementById('header-suburb-subtitle').textContent = `${area} • Solar & Backup Power`;
+
+      calculateSolarQuote();
+    }
+
+    function resetSolarPreview() {
+      document.getElementById('solar-biz-name').value = SOLAR_DEFAULTS.bizName;
+      document.getElementById('solar-biz-area').value = SOLAR_DEFAULTS.area;
+      document.getElementById('solar-biz-wa').value = SOLAR_DEFAULTS.wa;
+      document.getElementById('solar-client-info').value = SOLAR_DEFAULTS.clientInfo;
+      activePhotoIdx = 0;
+      selectedPackageId = SOLAR_PACKAGES[0].id;
+      solarQty = 1;
+      surgeAddonActive = false;
+
+      syncSolarPreview();
+      renderSolarGallery();
+      renderSolarPackages();
+      updateSurgeButton();
+      calculateSolarQuote();
+      showToast('Solar preview reset');
+    }
+
+    function renderSolarGallery() {
+      const current = SOLAR_PHOTOS[activePhotoIdx] || SOLAR_PHOTOS[0];
+      const heroImg = document.getElementById('solar-hero-img');
+      heroImg.src = current.url;
+      heroImg.alt = current.title;
+      document.getElementById('solar-photo-caption').textContent = current.title;
+
+      const grid = document.getElementById('solar-thumbnails-grid');
+      grid.innerHTML = SOLAR_PHOTOS.map((photo, index) => {
+        const isSelected = index === activePhotoIdx;
+        return `
+          <button
+            type="button"
+            onclick="selectSolarPhoto(${index})"
+            class="group relative h-32 sm:h-36 rounded-2xl overflow-hidden border text-left transition-all ${
+              isSelected
+                ? 'border-amber-400 ring-2 ring-amber-400/40'
+                : 'border-slate-800 hover:border-slate-600'
+            }"
+          >
+            <img
+              src="${photo.thumb}"
+              alt="${photo.title}"
+              onerror="this.src='https://placehold.co/500x300/0f172a/10b981?text=Solar+View'"
+              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent"></div>
+            <div class="relative z-10 h-full p-3 flex flex-col justify-end">
+              <span class="text-xs font-extrabold text-white leading-snug">${photo.title}</span>
+              <span class="text-[10px] text-slate-200 mt-0.5">${photo.detail}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectSolarPhoto(index) {
+      activePhotoIdx = index;
+      renderSolarGallery();
+      if (SOLAR_PHOTOS[index]) {
+        showToast(`Showing: ${SOLAR_PHOTOS[index].title}`);
+      }
+    }
+
+    function renderSolarPackages() {
+      const list = document.getElementById('solar-packages-list');
+      list.innerHTML = SOLAR_PACKAGES.map(pkg => {
+        const isSelected = pkg.id === selectedPackageId;
+        return `
+          <button
+            type="button"
+            onclick="selectSolarPackage('${pkg.id}')"
+            class="w-full text-left p-3 rounded-2xl border transition-all flex items-center gap-3.5 ${
+              isSelected
+                ? 'bg-emerald-500/15 border-emerald-500 shadow-md shadow-emerald-950/30'
+                : 'bg-slate-950/75 border-slate-800 hover:border-slate-700'
+            }"
+          >
+            <img
+              src="${pkg.img}"
+              alt="${pkg.name}"
+              onerror="this.src='https://placehold.co/200x200/0f172a/10b981?text=Solar'"
+              class="w-16 h-16 rounded-xl object-cover shrink-0 border border-slate-700/80"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-xs sm:text-sm font-extrabold text-white leading-snug">${pkg.name}</span>
+                <span class="text-xs sm:text-sm font-black shrink-0 ${isSelected ? 'text-emerald-300' : 'text-amber-300'}">
+                  ${formatZAR(pkg.price)}
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1 leading-snug">${pkg.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectSolarPackage(pkgId) {
+      selectedPackageId = pkgId;
+      renderSolarPackages();
+      calculateSolarQuote();
+    }
+
+    function changeSolarQty(delta) {
+      solarQty = Math.max(1, Math.min(25, solarQty + delta));
+      calculateSolarQuote();
+    }
+
+    function toggleSurgeAddon() {
+      surgeAddonActive = !surgeAddonActive;
+      updateSurgeButton();
+      calculateSolarQuote();
+    }
+
+    function updateSurgeButton() {
+      const btn = document.getElementById('surge-addon-btn');
+      const iconBox = document.getElementById('surge-check-icon');
+      if (surgeAddonActive) {
+        btn.className = 'bg-amber-500/15 border border-amber-400/70 rounded-2xl p-3.5 text-left flex items-center justify-between gap-2 transition';
+        iconBox.className = 'w-5 h-5 rounded-md bg-amber-400 border border-amber-400 text-slate-950 flex items-center justify-center shrink-0';
+        iconBox.innerHTML = '<i class="fa-solid fa-check text-[11px] font-black"></i>';
+      } else {
+        btn.className = 'bg-slate-950/80 border border-slate-800 hover:border-amber-400/50 rounded-2xl p-3.5 text-left flex items-center justify-between gap-2 transition';
+        iconBox.className = 'w-5 h-5 rounded-md border border-slate-600 flex items-center justify-center shrink-0';
+        iconBox.innerHTML = '';
+      }
+    }
+
+    function calculateSolarQuote() {
+      const pkg = SOLAR_PACKAGES.find(p => p.id === selectedPackageId) || SOLAR_PACKAGES[0];
+      const bizName = document.getElementById('solar-biz-name').value.trim() || SOLAR_DEFAULTS.bizName;
+      const area = document.getElementById('solar-biz-area').value.trim() || SOLAR_DEFAULTS.area;
+      const cleanWa = document.getElementById('solar-biz-wa').value.replace(/\D/g, '') || SOLAR_DEFAULTS.wa;
+      const clientInfo = document.getElementById('solar-client-info').value.trim() || SOLAR_DEFAULTS.clientInfo;
+
+      document.getElementById('solar-qty-display').textContent = solarQty;
+      document.getElementById('solar-unit-pill').textContent = `${solarQty} ${solarQty === 1 ? 'Unit' : 'Units'}`;
+
+      const packageTotal = pkg.price * solarQty;
+      const addonTotal = surgeAddonActive ? SOLAR_DEFAULTS.addonPrice * solarQty : 0;
+      const grandTotal = packageTotal + addonTotal;
+
+      document.getElementById('solar-quote-total').textContent = formatZAR(grandTotal);
+
+      const addonLine = surgeAddonActive
+        ? `\n*Add-On:* ${SOLAR_DEFAULTS.addonTitle} x${solarQty} (${formatZAR(addonTotal)})`
+        : '';
+
+      const message =
+`Hello *${bizName}* (${area}),
+
+I would like a solar & backup power quote:
+*Client:* ${clientInfo}
+*Package:* ${pkg.name} x${solarQty} (${formatZAR(packageTotal)})${addonLine}
+*Estimated Total:* *${formatZAR(grandTotal)}*`;
+
+      document.getElementById('solar-wa-preview').textContent = message;
+      document.getElementById('solar-wa-btn').href = `https://wa.me/${cleanWa}?text=${encodeURIComponent(message)}`;
+    }
+
+    function copySolarMessage() {
+      const text = document.getElementById('solar-wa-preview').innerText;
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        showToast('WhatsApp message copied');
+      } catch (e) {
+        showToast('Select text to copy');
+      }
+      document.body.removeChild(helper);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncSolarPreview();
+      renderSolarGallery();
+      renderSolarPackages();
+      updateSurgeButton();
+      calculateSolarQuote();
+    });
+  </script>
+</body>
+</html>
+```
